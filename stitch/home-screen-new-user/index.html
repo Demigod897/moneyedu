@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#3e4947",
+                    "secondary": "#855300",
+                    "outline": "#6e7977",
+                    "secondary-fixed": "#ffddb8",
+                    "surface-container-highest": "#e9e1dd",
+                    "on-surface": "#1e1b19",
+                    "on-tertiary-container": "#99ffcd",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary-container": "#fea619",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-background": "#1e1b19",
+                    "background": "#fff8f5",
+                    "on-secondary-fixed": "#2a1700",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-primary-fixed": "#00201d",
+                    "surface": "#fff8f5",
+                    "surface-container-low": "#faf2ee",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-high": "#eee7e3",
+                    "on-primary-container": "#a3faef",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#80d5cb",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#007952",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "outline-variant": "#bdc9c6",
+                    "inverse-surface": "#33302d",
+                    "surface-tint": "#006a63",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#80d5cb",
+                    "surface-dim": "#e0d8d5",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f7efeb",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#9cf2e8",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#0f766e",
+                    "tertiary": "#005e3f",
+                    "on-primary-fixed-variant": "#00504a",
+                    "surface-variant": "#e9e1dd",
+                    "primary": "#005c55",
+                    "surface-bright": "#fff8f5",
+                    "surface-container": "#f4ece8",
+                    "on-secondary-container": "#684000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "section-gap": "24px",
+                    "inline-gutter": "12px",
+                    "stack-lg": "20px",
+                    "screen-padding": "16px",
+                    "stack-sm": "8px",
+                    "stack-md": "12px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        .squishy-active:active { transform: scale(0.95); transition: transform 0.1s ease-out; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-[0_4px_16px_rgba(0,0,0,0.04)] h-16 flex items-center justify-between px-screen-padding">
+<button class="active:scale-95 transition-transform duration-200 hover:opacity-80">
+<span class="material-symbols-outlined text-primary text-[28px]">menu</span>
+</button>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-primary tracking-tight">ClipCause</h1>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-primary-fixed overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D character avatar of a young professional person, featuring soft-lit studio lighting, a calm expression, and a high-end pastel color palette. The aesthetic is smooth and premium, reminiscent of modern tech illustrations used in fintech apps, placed against a soft neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGmUXatFETadx6zT4tmaoy8GE5021mfVollxbelOtmPNOffDdfTBnKyOdk0Ya9yqkPzQ4aIG3UpHZUuHlrpvCUJp9kjDdsfFBzDgWiG9ut_qOugH8XoFXzCOlySlKBgjHr02rvT3INV6hhbaJXbE9cka9PzD8Z1dfTcvgDAjDoQhPUX81hGVhUvwsDpy7iBr_nrym6nrSTKqg4560eR0yRXgSQGRDmnUvPjotHU_zQWSOquaiA9JLynStM1SmXjV4TEt0oL4mLOI7G"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-screen-padding max-w-2xl mx-auto">
+<!-- Greeting -->
+<section class="mb-section-gap">
+<h2 class="font-headline-md text-headline-md text-on-surface">Good morning, Alex</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Ready to learn and give today?</p>
+</section>
+<!-- Hero Card (Machine Learning Intro) -->
+<section class="mb-section-gap">
+<div class="relative bg-surface-container-lowest rounded-[16px] shadow-[0_8px_32px_rgba(0,0,0,0.06)] overflow-hidden group">
+<div class="aspect-video w-full relative">
+<img class="w-full h-full object-cover" data-alt="A cinematic, high-quality digital illustration representing artificial intelligence and machine learning. Glowing neural networks in soft teals and ambers intersect on a deep neutral background. The lighting is sophisticated with a slight neon glow, suggesting advanced technology but presented in a friendly, approachable minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA9WcRSp5pMPuNVBasupTDJ5yG44Mv4FyShqvhl0llhFnQV82LSzOZg7JTXl1wlMIB0lyHl74I-7Ot80ZMlLnMsUgWJbir-ikLt9oQCjv81MTqyPBZD8nm0I8qsII11IKET6JZKeZI_vSs3k68bhCz3iWRHRCfFlx-EGaf5zLdWOOkyO7h27zxP_mru734tnnmSnsC0VOnCCCAG2cKJrIwwo1yENmavQywB4eyBCx9-LlPpcGo5UAvd3S9phJ30YaINCCT8Se3jeOZ"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-all flex items-center justify-center">
+<div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-lg transform group-active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-white text-[32px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-label-sm">Beginner</span>
+<span class="bg-black/40 backdrop-blur-md text-white px-3 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 12 min
+                        </span>
+</div>
+</div>
+<div class="p-stack-lg">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex-1">Introduction to Machine Learning</h3>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-secondary-container font-bold uppercase tracking-wider">Donates</p>
+<p class="font-headline-sm text-headline-sm text-secondary">₹30</p>
+</div>
+</div>
+<button class="w-full h-[52px] bg-primary text-white rounded-[12px] font-label-md text-label-md squishy-active shadow-md shadow-primary/20">Watch &amp; Donate</button>
+</div>
+</div>
+</section>
+<!-- Impact Mini-Banner -->
+<section class="mb-section-gap">
+<div class="bg-secondary-fixed text-on-secondary-fixed p-4 rounded-[12px] border border-secondary-fixed-dim flex items-center gap-4 shadow-sm">
+<div class="w-12 h-12 bg-white/50 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[24px]" style="font-variation-settings: 'FILL' 1;">volunteer_activism</span>
+</div>
+<div>
+<p class="font-label-md text-label-md">Your learning has generated <span class="font-bold">₹0</span> for children's education.</p>
+<p class="font-label-sm text-label-sm opacity-80">Watch a clip to start!</p>
+</div>
+</div>
+</section>
+<!-- Continue Learning (Skeleton/Empty State) -->
+<section class="mb-section-gap">
+<div class="flex items-center justify-between mb-stack-md">
+<h4 class="font-headline-sm text-headline-sm">Continue Learning</h4>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-[16px] p-10 flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center mb-4 text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px]">history</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant px-6">You haven't watched any clips yet. Start your first one to trigger a donation!</p>
+</div>
+</section>
+<!-- Explore More Section -->
+<section class="mb-section-gap">
+<div class="flex items-center justify-between mb-stack-md">
+<h4 class="font-headline-sm text-headline-sm">Explore More</h4>
+<button class="text-primary font-label-md text-label-md">View all</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Card 1 -->
+<div class="bg-white rounded-[16px] shadow-[0_4px_16px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col h-full">
+<div class="aspect-video w-full relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist workspace with a laptop showing lines of colorful code. Soft natural light flows from a window, creating a focused and serene atmosphere. The color palette is composed of light greys, whites, and pops of teal and emerald, reflecting a premium educational and technology-driven aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx2EHL63CxrrO_sbU0UAJRysQZoeNp_Z6-4yNkyMGtfd7S-ggcZMLUlujbwr83dzznK_nMBDUsLs_KhJn-aixPyTDMT3qdM_Zzw8hviaWUfO-XSRsleUl15E_REfuoLRu507XnHohQ5bCbdBkKJypteeGnuJ0VBrp7p_kwrqdiOldCloRUEvb-dYJRlOgwWrji53_bIbBFNBNDyswhoC2V4JEpSHm9m-Za0-AKRSNje2bMdm7dCjt-mxApaYvwfVkQ_zPhchWPM2DA"/>
+</div>
+<div class="p-stack-md flex flex-col flex-1">
+<h5 class="font-label-md text-label-md text-on-surface line-clamp-2 flex-1">Web Dev Basics</h5>
+<div class="mt-stack-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 min</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">₹15</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white rounded-[16px] shadow-[0_4px_16px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col h-full">
+<div class="aspect-video w-full relative">
+<img class="w-full h-full object-cover" data-alt="A modern, abstract representation of financial planning and literacy. Minimalist icons of piggy banks, rising bar graphs, and gold coins are arranged neatly in a 3D isometric space with soft ambient shadows. The colors are warm ambers and soft neutrals, suggesting a high-end fintech education platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbx0OgiV3ZOyCPz83Xy2VCBaVv9COMicfhQSqHVFPSu8g-5TmMZJ8ZtUzBO3mIP-5_MyIEBZdF4uTOF9lHUWeHz1iHbfF0lT1Y2xBZrFUf9tbtxz3YN2RjrIemsApXT0mjzBjtOsWZ0Tew2VJ9jnYtHB2Hrybp8fNtP_M7QXaHEEjVTXh_G2WsB4z-7-CtcL06P0BsgpSo0zb9xdMUg6PcXnzc5ehznLS0spzsRMrGATcRRoSUQFo4Qg7rLTG2L-9OdtRVuOfUTVrZ"/>
+</div>
+<div class="p-stack-md flex flex-col flex-1">
+<h5 class="font-label-md text-label-md text-on-surface line-clamp-2 flex-1">Financial Literacy</h5>
+<div class="mt-stack-sm flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">15 min</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold">₹40</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface rounded-t-xl shadow-[0_-4px_16px_rgba(0,0,0,0.04)] border-t border-outline-variant flex justify-around items-center h-20 px-4 pb-safe">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1 rounded-full active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-sm text-label-sm">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1 rounded-full active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">volunteer_activism</span>
+<span class="font-label-sm text-label-sm">Impact</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors px-4 py-1 rounded-full active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button (Optional for Home) -->
+<button class="fixed right-6 bottom-24 w-14 h-14 bg-tertiary-container text-on-tertiary-container rounded-[16px] shadow-lg flex items-center justify-center squishy-active z-40">
+<span class="material-symbols-outlined text-[28px]">search</span>
+</button>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.squishy-active').forEach(button => {
+            button.addEventListener('click', () => {
+                // Potential logic for clicking action
+            });
+        });
+    </script>
+</body></html>

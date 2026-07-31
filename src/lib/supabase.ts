@@ -15,7 +15,7 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 if (!isSupabaseConfigured && __DEV__) {
   console.warn(
-    '[ClipCause] Supabase env not set. Copy .env.example to .env and fill in ' +
+    '[LearnDaan] Supabase env not set. Copy .env.example to .env and fill in ' +
       'EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.',
   );
 }

@@ -23,11 +23,35 @@ export const ngoStory = {
   partnerName: 'Partner NGO (name shown after written permission)',
   title: 'A month of learning, turned into school supplies',
   body:
-    'This month, learners across ClipCause helped fund school supply kits for children ' +
+    'This month, learners across LearnDaan helped fund school supply kits for children ' +
     'in government schools. Every completed clip added to a shared donation pool funded ' +
     'by corporate CSR partners. The kits include notebooks, stationery, and basic learning ' +
     'materials for a full term.',
   imageUrl: 'https://picsum.photos/seed/ngo-story/800/450',
+};
+
+/**
+ * Per-user Impact dashboard stats (LearnDaan v2). PLACEHOLDER demo data — the real figures
+ * come from the backend (donation/campaign records). Per-user ₹ is allowed under v2 with the
+ * generated/queued wording (see CLAUDE.md → Financial & Legal Framing).
+ *   - `generated*` uses "generated", never "earned".
+ *   - `queued` vs `confirmed` are the donation lifecycle; never "donated" before transfer.
+ */
+export const userImpact = {
+  generatedLabel: '₹1,470',
+  generatedConcrete: "That's school supplies for 8 children this year",
+  streakDays: 5,
+  clipsThisMonth: 12,
+  generatedThisMonthLabel: '₹360',
+  childrenHelped: 4,
+  vsLastMonthLabel: '+20% vs last month',
+  queuedLabel: '₹60',
+  queuedNote: 'transfers Monday',
+  confirmedLabel: '₹1,410',
+  story: {
+    body: '45 children in rural Maharashtra received textbooks last month, funded by learners like you.',
+    imageUrl: 'https://picsum.photos/seed/impact-story/800/300',
+  },
 };
 
 export const transparency = {

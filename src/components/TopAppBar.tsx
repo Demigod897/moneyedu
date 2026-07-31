@@ -9,7 +9,7 @@ type Props = {
 };
 
 /**
- * Fixed-height top bar: menu button, ClipCause wordmark, and the user avatar.
+ * Fixed-height top bar: menu button, LearnDaan wordmark, and the user avatar.
  * New users have no profile photo yet, so a generic person glyph is shown.
  */
 export function TopAppBar({ onMenuPress, onAvatarPress }: Props) {
@@ -25,7 +25,9 @@ export function TopAppBar({ onMenuPress, onAvatarPress }: Props) {
         <Icon name="menu" size={26} color={colors.primary} />
       </Pressable>
 
-      <Text className="font-inter-bold text-heading text-primary">ClipCause</Text>
+      <Text className="font-inter-extrabold text-heading text-text-primary">
+        Learn<Text className="text-primary">Daan</Text>
+      </Text>
 
       <Pressable
         accessibilityRole="button"

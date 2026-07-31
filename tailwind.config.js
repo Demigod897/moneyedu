@@ -6,18 +6,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // From the ClipCause design system (see CLAUDE.md).
-        primary: '#1E3A5F', // deep navy — trust, focus
-        cta: '#3B82F6', // electric blue — actions, links
-        accent: '#FF6B6B', // coral — donation moments, hearts
-        success: '#14B8A6', // teal — completions
-        background: '#F8FAFC', // off-white app background
+        // LearnDaan design system: teal + amber on warm stone (see CLAUDE.md).
+        primary: '#0F766E', // teal — trust, brand, primary actions
+        cta: '#0F766E', // teal — actions/links share the brand colour
+        accent: '#F59E0B', // amber — donation / impact moments
+        success: '#10B981', // emerald — completions, verified
+        background: '#FAFAF9', // warm stone app background
         surface: '#FFFFFF', // cards / sheets
-        border: '#E2E8F0', // subtle dividers / card borders (mirrors tokens.ts)
-        muted: '#F1F5F9', // soft neutral fill (icon chips, skeletons)
+        border: '#E7E5E4', // subtle stone dividers / card borders
+        muted: '#F5F5F4', // soft stone fill (icon chips, skeletons)
+        // Tinted surfaces used by cards/chips in the LearnDaan design.
+        'teal-soft': '#F0FDFA', // light teal fill
+        'teal-line': '#CCE9E5', // light teal border
+        'amber-soft': '#FFFBEB', // light amber fill
+        'amber-line': '#FDE9B8', // light amber border
         text: {
-          primary: '#0F172A', // deep navy text
-          secondary: '#64748B', // slate text
+          primary: '#1C1917', // stone-900 text
+          secondary: '#78716C', // stone-500 text
         },
       },
       fontFamily: {
@@ -27,29 +32,33 @@ module.exports = {
         'inter-medium': ['Inter_500Medium'],
         'inter-semibold': ['Inter_600SemiBold'],
         'inter-bold': ['Inter_700Bold'],
+        'inter-extrabold': ['Inter_800ExtraBold'],
       },
       fontSize: {
-        // Type scale from the design system.
-        label: ['12px', { lineHeight: '16px' }],
-        caption: ['14px', { lineHeight: '20px' }],
-        body: ['16px', { lineHeight: '24px' }],
-        section: ['18px', { lineHeight: '26px' }],
-        heading: ['24px', { lineHeight: '32px' }],
+        // THE type scale — exactly five sizes, nothing outside this. Emphasis comes from
+        // weight/colour, never a new size. (label 11 / caption 13 / body 15 / section 18 / heading 24)
+        label: ['11px', { lineHeight: '16px' }], // caption / label — 11, weight 500
+        caption: ['13px', { lineHeight: '18px' }], // secondary / supporting — 13, weight 400
+        body: ['15px', { lineHeight: '22px' }], // body / card title — 15, weight 500–600
+        section: ['18px', { lineHeight: '26px' }], // section heading — 18, weight 600
+        heading: ['24px', { lineHeight: '30px' }], // display / screen title / hero number — 24, weight 700
       },
       borderRadius: {
         progress: '8px',
-        button: '12px',
-        card: '16px',
-        pill: '20px',
+        button: '999px', // LearnDaan uses fully-rounded pill buttons
+        card: '16px', // every card, uniformly
+        pill: '999px',
       },
       spacing: {
-        // Named layout tokens (alongside Tailwind's default numeric scale).
-        screen: '16px', // horizontal screen padding
+        // 8px grid — the ONLY allowed spacing values: 4 8 12 16 24 32 48.
+        // Numeric utilities (p-1..p-12) map to the grid; use these named tokens for layout roles.
+        screen: '24px', // horizontal screen padding (both edges) — content never touches the edge
         card: '16px', // internal card padding
-        section: '24px', // vertical gap between sections
+        section: '32px', // vertical gap ABOVE a major section
+        heading: '12px', // gap between a section heading and its content
       },
       minHeight: {
-        touch: '48px', // accessibility minimum touch target
+        touch: '48px', // accessibility minimum touch target (primary actions)
       },
     },
   },

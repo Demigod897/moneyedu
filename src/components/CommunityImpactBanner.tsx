@@ -1,33 +1,35 @@
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from './Icon';
 import { communityImpact } from '@/data/impact';
-import { colors } from '@/theme/tokens';
+
+type Props = {
+  onPress?: () => void;
+};
 
 /**
- * Collective, non-monetary impact banner.
+ * Collective, non-monetary impact banner — solid amber, the most prominent strip on Home.
  *
  * LEGAL (see CLAUDE.md): framing is community-level and auditable — never a per-user
- * monetary claim. Copy and numbers come from `@/data/impact`, updated manually.
+ * monetary claim, never "earn". Copy/numbers come from `@/data/impact` (updated manually).
  */
-export function CommunityImpactBanner() {
-  const { schoolSupplyKitsFunded, month } = communityImpact;
+export function CommunityImpactBanner({ onPress }: Props) {
+  const { schoolSupplyKitsFunded, learnersThisMonth } = communityImpact;
+  const learners = learnersThisMonth.toLocaleString('en-IN');
 
   return (
-    <View className="flex-row items-center gap-4 rounded-card border border-accent/20 bg-accent/10 p-4">
-      <View className="h-12 w-12 items-center justify-center rounded-pill bg-surface">
-        <Icon name="volunteer-activism" size={24} color={colors.accent} />
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="See community impact"
+      onPress={onPress}
+      className="flex-row items-center gap-3 rounded-card bg-accent p-4 shadow-sm active:opacity-90"
+    >
+      <View className="h-10 w-10 items-center justify-center rounded-card bg-white/20">
+        <Icon name="volunteer-activism" size={22} color="#FFFFFF" />
       </View>
-      <View className="flex-1">
-        <Text className="font-inter-medium text-caption text-text-primary">
-          Learners helped fund{' '}
-          <Text className="font-inter-bold">{schoolSupplyKitsFunded} school supply kits</Text> this
-          month.
-        </Text>
-        <Text className="mt-0.5 font-inter text-label text-text-secondary">
-          Community Impact · {month}
-        </Text>
-      </View>
-    </View>
+      <Text className="flex-1 font-inter-bold text-caption text-white">
+        This month, {learners} learners helped fund {schoolSupplyKitsFunded}+ school kits.
+      </Text>
+    </Pressable>
   );
 }

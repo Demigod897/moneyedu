@@ -1,152 +1,142 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/Button';
-import { Icon, type IconName } from '@/components/Icon';
-import { SectionHeading } from '@/components/SectionHeading';
-import { StatTile } from '@/components/StatTile';
-import { communityImpact, ngoStory, transparency } from '@/data/impact';
-import { useProgress } from '@/lib/progress';
+import { Icon } from '@/components/Icon';
+import { userImpact } from '@/data/impact';
 import { colors } from '@/theme/tokens';
 
 const FILL = { width: '100%', height: '100%' } as const;
 
-const HOW_IT_WORKS: { icon: IconName; text: string }[] = [
-  { icon: 'play-circle-outline', text: 'Watch and complete free educational clips.' },
-  {
-    icon: 'volunteer-activism',
-    text: 'Completed clips grow a shared monthly donation pool, funded by corporate CSR partners.',
-  },
-  {
-    icon: 'school',
-    text: 'The pool is disbursed to verified NGOs funding children’s education.',
-  },
-];
+// 30-day activity heatmap — deterministic placeholder pattern (real data is backend-driven).
+const HEAT_LEVELS = ['#EDEBE8', '#B9E0DB', '#5FA79E', '#0F766E'];
+const HEATMAP = Array.from({ length: 30 }, (_, i) => HEAT_LEVELS[(i * 7 + 3) % HEAT_LEVELS.length]);
+
+/** One stat card in the this-month row. */
+function StatCard({ value, label, amber }: { value: string; label: string; amber?: boolean }) {
+  return (
+    <View className="flex-1 items-center rounded-card border border-border bg-surface p-3">
+      <Text
+        className={`font-inter-extrabold ${amber ? 'text-accent' : 'text-text-primary'}`}
+        style={{ fontSize: 18 }}
+      >
+        {value}
+      </Text>
+      <Text className="mt-1 text-center font-inter text-label text-text-secondary">{label}</Text>
+    </View>
+  );
+}
 
 /**
- * Community Impact Dashboard (Tier 2). All figures are collective and auditable; the only
- * per-user number is a non-monetary clip count (CLAUDE.md). NGO partner names stay
- * placeholders until written permission is on file.
+ * Impact Dashboard (LearnDaan v2). Per-user ₹ is shown with "generated" wording; the donation
+ * lifecycle is split into Queued vs Confirmed (never "donated" before transfer). amber = giving.
  */
 export default function ImpactScreen() {
   const router = useRouter();
-  const { data: progress } = useProgress();
-  const completed = Object.values(progress ?? {}).filter((p) => p.completed).length;
-
-  const learners = communityImpact.learnersThisMonth.toLocaleString('en-IN');
-  const clips = communityImpact.clipsCompletedThisMonth.toLocaleString('en-IN');
+  const u = userImpact;
 
   return (
     <View className="flex-1 bg-background">
       <SafeAreaView edges={['top']} style={{ flex: 1 }}>
         <ScrollView
-          contentContainerClassName="px-screen pb-section pt-stack-sm"
+          contentContainerClassName="px-screen pb-section pt-2"
           showsVerticalScrollIndicator={false}
         >
-          <Text className="font-inter-bold text-heading text-text-primary">Community Impact</Text>
-          <Text className="mt-1 font-inter text-body text-text-secondary">
-            {communityImpact.month}
-          </Text>
+          <Text className="font-inter-extrabold text-heading text-text-primary">Your Impact</Text>
 
-          {/* Collective pool — auditable figure */}
-          <View className="mt-section rounded-card bg-primary p-stack-lg">
-            <Text className="font-inter-medium text-label uppercase tracking-wide text-white/70">
-              Total community value
+          {/* Lifetime hero */}
+          <LinearGradient
+            colors={['#0F766E', '#0C5F58'] as const}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={{ marginTop: 16, borderRadius: 16, padding: 24, alignItems: 'center' }}
+          >
+            <Text
+              className="font-inter-extrabold text-heading"
+              style={{ color: '#FBBF24' }}
+            >
+              {u.generatedLabel}
             </Text>
-            <Text className="mt-1 font-inter-bold text-heading text-white">
-              {transparency.poolTotalLabel}
+            <Text className="mt-1 font-inter text-caption text-white/90">
+              generated for children&apos;s education
             </Text>
-            <Text className="mt-1 font-inter text-caption text-white/80">
-              Unlocked by {learners} learners in {communityImpact.month}
+            <Text className="mt-2 text-center font-inter text-label text-white/75">
+              {u.generatedConcrete}
             </Text>
-            <View className="mt-3 flex-row items-center gap-1.5">
-              <Icon name="verified" size={16} color="#FFFFFF" />
-              <Text className="font-inter text-label text-white/90">
-                Disbursed to verified NGO partners
+          </LinearGradient>
+
+          {/* Streak + heatmap */}
+          <Text className="mt-section font-inter-bold text-section text-text-primary">
+            🔥 {u.streakDays}-day streak
+          </Text>
+          <Text className="mt-1 font-inter text-label text-text-secondary">
+            Watch 1 clip today to keep it going.
+          </Text>
+          <View className="mt-3 flex-row flex-wrap" style={{ gap: 5 }}>
+            {HEATMAP.map((bg, i) => (
+              <View key={i} style={{ width: 30, height: 30, borderRadius: 4, backgroundColor: bg }} />
+            ))}
+          </View>
+
+          {/* This month stats */}
+          <View className="mt-section flex-row gap-3">
+            <StatCard value={String(u.clipsThisMonth)} label="clips" />
+            <StatCard value={u.generatedThisMonthLabel} label="generated" amber />
+            <StatCard value={String(u.childrenHelped)} label="children helped" />
+          </View>
+          <View className="mt-3 items-center">
+            <Text
+              className="rounded-pill bg-success/10 px-3 py-1 font-inter-bold text-success text-caption"
+            >
+              {u.vsLastMonthLabel} ↑
+            </Text>
+          </View>
+
+          {/* Donation lifecycle — queued vs confirmed */}
+          <View className="mt-section gap-3">
+            <View className="flex-row items-center gap-3 rounded-card border border-amber-line bg-amber-soft p-3">
+              <Icon name="schedule" size={18} color={colors.accent} />
+              <Text className="flex-1 font-inter-medium text-caption text-text-primary">
+                Queued: <Text className="font-inter-bold text-accent">{u.queuedLabel}</Text> ·{' '}
+                {u.queuedNote}
+              </Text>
+            </View>
+            <View className="flex-row items-center gap-3 rounded-card bg-success/10 p-3">
+              <Icon name="check-circle" size={18} color={colors.success} />
+              <Text className="flex-1 font-inter-medium text-caption text-text-primary">
+                Confirmed: <Text className="font-inter-bold text-success">{u.confirmedLabel}</Text> ·
+                received by NGOs
               </Text>
             </View>
           </View>
 
-          {/* Aggregate stats */}
-          <View className="mt-4 flex-row gap-4">
-            <StatTile icon="play-circle-outline" value={clips} label="Clips completed this month" />
-            <StatTile
-              icon="inventory-2"
-              value={String(communityImpact.schoolSupplyKitsFunded)}
-              label="School supply kits funded"
-            />
-          </View>
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => router.push('/transparency')}
+            className="mt-3 self-start active:opacity-60"
+          >
+            <Text className="font-inter-semibold text-caption text-cta">View public ledger →</Text>
+          </Pressable>
 
-          {/* User's own clip count — non-monetary */}
-          <View className="mt-4 rounded-card border border-border bg-surface p-card">
-            <Text className="font-inter-semibold text-section text-text-primary">Your learning</Text>
-            <Text className="mt-1 font-inter text-body text-text-secondary">
-              {completed > 0
-                ? `You've completed ${completed} ${completed === 1 ? 'clip' : 'clips'} so far. Every clip you finish adds to the community total.`
-                : 'Watch your first clip to add to the community total.'}
+          {/* Where your donations go */}
+          <Text className="mt-section font-inter-bold text-section text-text-primary">
+            Where your donations go
+          </Text>
+          <View className="mt-3 overflow-hidden rounded-card border border-border bg-surface">
+            <View className="h-24 w-full bg-muted">
+              <Image
+                style={FILL}
+                source={{ uri: u.story.imageUrl }}
+                contentFit="cover"
+                transition={200}
+                accessibilityIgnoresInvertColors
+              />
+            </View>
+            <Text className="p-card font-inter text-caption text-text-secondary">
+              {u.story.body}
             </Text>
-          </View>
-
-          {/* How it works */}
-          <View className="mt-section">
-            <SectionHeading title="How it works" />
-            <View className="gap-3">
-              {HOW_IT_WORKS.map((step, i) => (
-                <View
-                  key={step.icon}
-                  className="flex-row items-center gap-3 rounded-card border border-border bg-surface p-card"
-                >
-                  <View className="h-10 w-10 items-center justify-center rounded-pill bg-muted">
-                    <Icon name={step.icon} size={20} color={colors.primary} />
-                  </View>
-                  <Text className="flex-1 font-inter text-caption text-text-primary">
-                    <Text className="font-inter-bold">{i + 1}. </Text>
-                    {step.text}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          </View>
-
-          {/* One NGO story */}
-          <View className="mt-section">
-            <SectionHeading title="Impact story" />
-            <View className="overflow-hidden rounded-card border border-border bg-surface">
-              <View className="aspect-video w-full bg-muted">
-                <Image
-                  style={FILL}
-                  source={{ uri: ngoStory.imageUrl }}
-                  contentFit="cover"
-                  transition={200}
-                  accessibilityIgnoresInvertColors
-                />
-              </View>
-              <View className="p-card">
-                <View className="flex-row items-center gap-1.5">
-                  <Icon name="verified" size={14} color={colors.success} />
-                  <Text className="font-inter-medium text-label text-text-secondary">
-                    {ngoStory.partnerName}
-                  </Text>
-                </View>
-                <Text className="mt-1.5 font-inter-semibold text-section text-text-primary">
-                  {ngoStory.title}
-                </Text>
-                <Text className="mt-1 font-inter text-caption text-text-secondary">
-                  {ngoStory.body}
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Transparency link */}
-          <View className="mt-section">
-            <Button
-              label="View transparency & audit trail"
-              variant="secondary"
-              onPress={() => router.push('/transparency')}
-            />
           </View>
         </ScrollView>
       </SafeAreaView>

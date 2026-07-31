@@ -14,12 +14,12 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textSecondary,
-        tabBarLabelStyle: { fontFamily: 'Inter_500Medium', fontSize: 12 },
+        tabBarLabelStyle: { fontFamily: 'Inter_500Medium', fontSize: 13 },
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopColor: colors.border,
           height: 64,
-          paddingTop: 6,
+          paddingTop: 8,
           paddingBottom: 8,
         },
       }}
@@ -34,8 +34,8 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color, size }) => <Icon name="explore" size={size} color={color} />,
+          title: 'Library',
+          tabBarIcon: ({ color, size }) => <Icon name="video-library" size={size} color={color} />,
         }}
       />
       <Tabs.Screen

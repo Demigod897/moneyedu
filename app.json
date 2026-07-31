@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "ClipCause",
-    "slug": "clipcause",
+    "name": "LearnDaan",
+    "slug": "learndaan",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "clipcause",
+    "scheme": "learndaan",
     "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -28,7 +28,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1E3A5F",
+          "backgroundColor": "#0F766E",
           "android": {
             "image": "./assets/images/splash-icon.png",
             "imageWidth": 76

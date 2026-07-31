@@ -31,7 +31,7 @@ export default function TransparencyScreen() {
         <Text className="mt-1 font-inter-bold text-heading text-white">
           {transparency.poolTotalLabel}
         </Text>
-        <View className="mt-3 flex-row items-center gap-1.5">
+        <View className="mt-3 flex-row items-center gap-2">
           <Icon name="event-available" size={16} color="#FFFFFF" />
           <Text className="font-inter text-label text-white/90">
             Last disbursed on {transparency.lastDisbursementDate}

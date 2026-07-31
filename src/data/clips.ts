@@ -180,3 +180,23 @@ export function getNextClip(id: string): Clip {
   const index = CLIPS.findIndex((clip) => clip.id === id);
   return CLIPS[(index + 1) % CLIPS.length];
 }
+
+/**
+ * The ₹ donation a completed clip GENERATES (LearnDaan v2). Amber everywhere.
+ * Scales gently with clip length (₹15–35, rounded to ₹5) so amounts vary per clip.
+ *
+ * LEGAL (CLAUDE.md → Financial & Legal Framing): this is "generated / queued", never
+ * "earned" and never "donated" until the batch transfer to the NGO is confirmed. Funded
+ * by CSR + ad/affiliate revenue — the user never pays.
+ */
+export function clipDonation(clip: Clip): number {
+  return Math.min(35, Math.max(15, Math.round((clip.durationMin * 3) / 5) * 5));
+}
+
+/** Total ₹ a user has generated so far, from the clips they've completed. */
+export function generatedFrom(completedClipIds: string[]): number {
+  return completedClipIds.reduce((sum, id) => {
+    const clip = getClip(id);
+    return sum + (clip ? clipDonation(clip) : 0);
+  }, 0);
+}

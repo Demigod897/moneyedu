@@ -14,6 +14,10 @@ export type ClipPlayerProps = {
   onProgress?: (fraction: number) => void;
   /** Fired once when playback reaches the end. */
   onEnded?: () => void;
+  /** Resume position as a fraction, 0..1 — seeks here once the media is ready. */
+  startAtFraction?: number;
+  /** When true, pauses playback (used by the anti-fraud pause overlay). */
+  paused?: boolean;
 };
 
 /**
@@ -21,11 +25,27 @@ export type ClipPlayerProps = {
  * react-native-youtube-iframe, HLS/MP4 clips via expo-video. No auto-play — playback
  * starts on a user gesture. The web build uses lighter primitives (see ClipPlayer.web.tsx).
  */
-export function ClipPlayer({ clip, onProgress, onEnded }: ClipPlayerProps) {
+export function ClipPlayer({ clip, onProgress, onEnded, startAtFraction, paused }: ClipPlayerProps) {
   if (clip.source === 'youtube') {
-    return <YouTubeClip clip={clip} onProgress={onProgress} onEnded={onEnded} />;
+    return (
+      <YouTubeClip
+        clip={clip}
+        onProgress={onProgress}
+        onEnded={onEnded}
+        startAtFraction={startAtFraction}
+        paused={paused}
+      />
+    );
   }
-  return <StreamClip clip={clip} onProgress={onProgress} onEnded={onEnded} />;
+  return (
+    <StreamClip
+      clip={clip}
+      onProgress={onProgress}
+      onEnded={onEnded}
+      startAtFraction={startAtFraction}
+      paused={paused}
+    />
+  );
 }
 
 function Frame({ children }: { children: React.ReactNode }) {
@@ -51,13 +71,19 @@ function PlaybackError({ onRetry }: { onRetry: () => void }) {
 }
 
 /** HLS/MP4 via expo-video. */
-function StreamClip({ clip, onProgress, onEnded }: ClipPlayerProps) {
+function StreamClip({ clip, onProgress, onEnded, startAtFraction, paused }: ClipPlayerProps) {
   const [errored, setErrored] = useState(false);
   const endedRef = useRef(false);
+  const seekedRef = useRef(false);
 
   const player = useVideoPlayer(clip.videoRef, (p) => {
     p.timeUpdateEventInterval = 0.5;
   });
+
+  // Pause when the screen asks (e.g. the anti-fraud overlay on focus loss).
+  useEffect(() => {
+    if (paused) player.pause();
+  }, [paused, player]);
 
   useEventListener(player, 'timeUpdate', ({ currentTime }) => {
     const { duration } = player;
@@ -71,15 +97,30 @@ function StreamClip({ clip, onProgress, onEnded }: ClipPlayerProps) {
     onEnded?.();
   });
 
+  // Resume once the media reports its duration. Clamped below 1 so a near-finished clip
+  // doesn't seek to the very end and auto-complete on open. expo-video seeks by assigning
+  // currentTime on the stable native player — its only absolute-seek API, so the
+  // compiler's immutability rule is suppressed for this listener.
+  /* eslint-disable react-hooks/immutability */
   useEventListener(player, 'statusChange', ({ status }) => {
-    if (status === 'error') setErrored(true);
+    if (status === 'error') {
+      setErrored(true);
+      return;
+    }
+    if (status !== 'readyToPlay' || seekedRef.current) return;
+    const { duration } = player;
+    if (!startAtFraction || startAtFraction <= 0 || duration <= 0) return;
+    seekedRef.current = true;
+    player.currentTime = Math.min(startAtFraction, 0.99) * duration;
   });
+  /* eslint-enable react-hooks/immutability */
 
   if (errored) {
     return (
       <PlaybackError
         onRetry={() => {
           setErrored(false);
+          seekedRef.current = false;
           player.replace(clip.videoRef);
         }}
       />
@@ -100,9 +141,10 @@ function StreamClip({ clip, onProgress, onEnded }: ClipPlayerProps) {
 }
 
 /** YouTube via react-native-youtube-iframe. Progress is polled while playing. */
-function YouTubeClip({ clip, onProgress, onEnded }: ClipPlayerProps) {
+function YouTubeClip({ clip, onProgress, onEnded, startAtFraction, paused }: ClipPlayerProps) {
   const ref = useRef<YoutubeIframeRef | null>(null);
   const endedRef = useRef(false);
+  const seekedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [width, setWidth] = useState(0);
   const [errored, setErrored] = useState(false);
@@ -122,6 +164,20 @@ function YouTubeClip({ clip, onProgress, onEnded }: ClipPlayerProps) {
     }, 1000);
     return () => clearInterval(interval);
   }, [playing, onProgress]);
+
+  // Seek to the resume point once the player is ready (it stays paused until the user plays).
+  const onReady = useCallback(async () => {
+    if (seekedRef.current || !startAtFraction || startAtFraction <= 0) return;
+    try {
+      const duration = await ref.current?.getDuration();
+      if (duration && duration > 0) {
+        seekedRef.current = true;
+        ref.current?.seekTo(Math.min(startAtFraction, 0.99) * duration, true);
+      }
+    } catch {
+      // player not ready yet — leave at the start.
+    }
+  }, [startAtFraction]);
 
   const onChangeState = useCallback(
     (state: PLAYER_STATES) => {
@@ -155,7 +211,8 @@ function YouTubeClip({ clip, onProgress, onEnded }: ClipPlayerProps) {
           height={height}
           width={width}
           videoId={clip.videoRef}
-          play={playing}
+          play={playing && !paused}
+          onReady={onReady}
           onChangeState={onChangeState}
           onError={() => setErrored(true)}
           initialPlayerParams={{ controls: true, rel: false }}

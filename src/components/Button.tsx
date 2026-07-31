@@ -10,7 +10,7 @@ type Props = Omit<PressableProps, 'children'> & {
   loading?: boolean;
 };
 
-const BASE = 'min-h-touch flex-row items-center justify-center rounded-button px-5';
+const BASE = 'min-h-touch flex-row items-center justify-center rounded-button px-6';
 
 const VARIANT_CONTAINER: Record<Variant, string> = {
   primary: 'bg-cta',
